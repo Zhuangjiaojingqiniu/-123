@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.venue.mapper.BookingMapper">
+
+    <select id="getAll" resultType="com.venue.model.vo.venueBooking.BookingVO"
+            parameterType="com.venue.model.dto.venueBooking.BookingQueryDTO">
+        SELECT
+        lb.*,
+        ls.venue_name,
+        u.nickname AS username,
+        u.role_id
+        FROM
+        venue_booking lb
+        LEFT JOIN venue_info ls ON lb.venue_id = ls.id
+        LEFT JOIN venue_user u ON lb.user_id = u.id
+        WHERE
+        lb.is_deleted = 0
+        AND ls.is_deleted = 0
+        AND u.is_deleted = 0
+        <if test="userId != null">
+            and lb.user_id = #{userId}
+        </if>
+        <if test="venueId != null">
+            and lb.venue_id = #{venueId}
+        </if>
+        <if test="bookingStatus != null">
+            and lb.booking_status = #{bookingStatus}
+        </if>
+        <if test="timeSlot != null">
+            and lb.time_slot = #{timeSlot}
+        </if>
+        order by lb.update_time desc
+    </select>
+
+    <select id="selectBookingNum" resultType="java.lang.Integer">
+        SELECT COALESCE(sum(booking_num), 0)
+        FROM venue_booking
+        WHERE is_deleted = 0
+          AND booking_status = 1
+          AND venue_id = #{venueId}
+          AND booking_date = #{bookingDate}
+    </select>
+</mapper>

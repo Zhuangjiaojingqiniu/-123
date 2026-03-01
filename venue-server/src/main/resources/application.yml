@@ -1,0 +1,32 @@
+# 设置命名空间
+spring:
+  profiles:
+    active: local
+
+  # 全局时间格式
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+# mybatis-plus 配置
+mybatis-plus:
+  global-config:
+    banner: false
+    db-config:
+      table-prefix: venue_
+      table-underline: true
+  configuration:
+    map-underscore-to-camel-case: true
+
+# pageHelp 配置
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  page-size-zero: false
+
+# 支持多种大模型，不限于以下模型
+ai:
+  model: glm-4.5-flash # 智谱语言模型名称
+  api-key: 007dd19a6ca44743af747d3ded22f06f.sIqE9M4fmqHrcCNK # 访问密钥
+  api-url: https://open.bigmodel.cn/api/paas/v4/chat/completions # 请求地址

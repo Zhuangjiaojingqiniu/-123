@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.venue.mapper.VenueMapper">
+
+    <select id="selectWeekCount" resultType="long">
+
+        WITH RECURSIVE DateSeries AS (
+        SELECT DATE_SUB(CURDATE(), INTERVAL 6 DAY) AS date
+        UNION ALL
+        SELECT DATE_ADD(date, INTERVAL 1 DAY)
+        FROM DateSeries
+        WHERE date &lt; CURDATE()
+        )
+        SELECT
+        COALESCE(COUNT(ld.create_time), 0) AS booking_count
+        FROM DateSeries ds
+        LEFT JOIN venue_booking ld ON ds.date = DATE(ld.create_time)
+        WHERE ds.date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        GROUP BY ds.date
+        ORDER BY ds.date;
+
+    </select>
+
+</mapper>
